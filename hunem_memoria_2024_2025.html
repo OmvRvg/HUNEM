@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hun·em — Memoria de Actividad 2024–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root {
+    --navy: #282E5C;
+    --navy-80: rgba(40,46,92,.8);
+    --navy-10: rgba(40,46,92,.1);
+    --navy-05: rgba(40,46,92,.05);
+    --navy-light: #EAEBF2;
+    --salmon: #D47667;
+    --salmon-light: #F9EDEA;
+    --white: #ffffff;
+    --gray: #888;
+    --text: #333;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f4f4f6;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(40,46,92,.35);
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 20px; }
+  .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .logo .dot { color: var(--salmon); }
+  .logo-sub {
+    font-size: 7px;
+    letter-spacing: .22em;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .header-title-wrap {
+    border-left: 1px solid rgba(255,255,255,.2);
+    padding-left: 20px;
+  }
+  .header-overtitle {
+    font-size: 10px;
+    color: rgba(255,255,255,.55);
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .header-claim {
+    font-size: 10px;
+    color: var(--salmon);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  /* ── NAV ── */
+  .nav-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--navy-10);
+    overflow-x: auto;
+    position: sticky;
+    top: 72px;
+    z-index: 99;
+    box-shadow: 0 1px 4px rgba(40,46,92,.06);
+  }
+  .nav {
+    display: flex;
+    padding: 0 2rem;
+    min-width: max-content;
+  }
+  .tab-btn {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Montserrat', sans-serif;
+    transition: color .2s, border-color .2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn i { font-size: 15px; }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--salmon); border-bottom-color: var(--salmon); }
+
+  /* ── MAIN ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .sec { display: none; }
+  .sec.active { display: block; }
+
+  /* ── TYPOGRAPHY ── */
+  .section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: .5;
+    margin-bottom: 1rem;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--navy-10);
+    margin: 1.75rem 0;
+  }
+  .intro-text {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.8;
+    font-weight: 500;
+    border-left: 3px solid var(--salmon);
+    padding-left: 14px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .kpi {
+    background: var(--navy-light);
+    border-radius: 10px;
+    padding: 1rem 1.125rem;
+  }
+  .kpi-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: .55;
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .kpi-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    opacity: .45;
+    margin-left: 2px;
+  }
+  .kpi-dark {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1rem 1.125rem;
+    text-align: center;
+  }
+  .kpi-dark .kpi-val { color: #fff; }
+  .kpi-dark .kpi-label { color: var(--salmon); opacity: 1; }
+  .kpi-dark .kpi-sub { font-size: 10px; color: rgba(255,255,255,.45); font-weight: 500; margin-top: 4px; }
+
+  /* ── YEAR STRIPS ── */
+  .year-strips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .strip-2024 {
+    background: var(--salmon-light);
+    border: 1px solid rgba(212,118,103,.25);
+    border-radius: 10px;
+    padding: .875rem 1rem;
+  }
+  .strip-2025 {
+    background: var(--navy-light);
+    border: 1px solid rgba(40,46,92,.15);
+    border-radius: 10px;
+    padding: .875rem 1rem;
+  }
+  .yr-label-s { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--salmon); margin-bottom: .75rem; }
+  .yr-label-n { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); margin-bottom: .75rem; }
+  .yr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .yr-item .yr-item-label { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); opacity: .5; margin-bottom: 3px; }
+  .yr-item .yr-item-val { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .yr-item .yr-item-unit { font-size: 10px; opacity: .5; }
+
+  /* ── PROJECT CARDS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .pcard {
+    background: var(--white);
+    border: 1px solid var(--navy-10);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border-left-width: 4px;
+    transition: box-shadow .2s;
+  }
+  .pcard:hover { box-shadow: 0 4px 20px rgba(40,46,92,.12); }
+  .pcard-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: .75rem; }
+  .pill {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: .03em;
+  }
+  .pill-24 { background: var(--salmon-light); color: var(--salmon); }
+  .pill-25 { background: var(--navy-light); color: var(--navy); }
+  .pill-cat { background: #f0f0f0; color: #555; }
+  .pcard-name { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .pcard-sub { font-size: 11px; color: var(--gray); font-weight: 500; margin-bottom: 1rem; }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--gray);
+    border-top: 1px solid var(--navy-10);
+    padding-top: .5rem;
+    margin-top: .5rem;
+    font-weight: 500;
+  }
+  .stat-row strong { color: var(--navy); font-weight: 700; }
+
+  /* ── IDENTITY BLOCKS ── */
+  .why-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    border-radius: 10px;
+    padding: 1.125rem;
+    margin-bottom: 10px;
+  }
+  .why-block.primary { background: var(--navy); }
+  .why-block.secondary { background: var(--white); border: 1px solid var(--navy-10); }
+  .why-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .why-icon.salmon { background: var(--salmon); color: #fff; }
+  .why-icon.salmon-light { background: var(--salmon-light); color: var(--salmon); }
+  .why-icon.navy-light { background: var(--navy-light); color: var(--navy); }
+  .why-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 5px; }
+  .why-label.on-dark { color: var(--salmon); }
+  .why-label.on-light { color: var(--navy); opacity: .5; }
+  .why-text { font-size: 12px; font-weight: 600; line-height: 1.7; }
+  .why-text.on-dark { color: #fff; }
+  .why-text.on-light { color: #555; }
+
+  /* ── TONE GRID ── */
+  .tone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+  .tone-card {
+    background: var(--navy-light);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+  }
+  .tone-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .tone-desc { font-size: 10px; color: var(--gray); font-weight: 500; line-height: 1.4; }
+
+  /* ── TENACITY BLOCK ── */
+  .tenacity-block {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .tenacity-t {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--salmon);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .tenacity-title { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .tenacity-def { font-size: 12px; color: rgba(255,255,255,.65); font-weight: 500; line-height: 1.6; }
+
+  /* ── TIMELINE ── */
+  .tl-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 16px;
+    margin-bottom: 1.25rem;
+  }
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .tl-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tl-line {
+    flex: 1;
+    width: 1px;
+    background: var(--navy-10);
+    margin-top: 6px;
+  }
+  .tl-date { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+  .tl-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+  .tl-desc { font-size: 12px; color: #666; font-weight: 500; line-height: 1.65; }
+
+  /* ── REAL ESTATE ── */
+  .estate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .estate-card {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1.125rem;
+    text-align: center;
+  }
+  .estate-val { font-size: 28px; font-weight: 700; color: #fff; }
+  .estate-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--salmon); margin-top: 5px; }
+  .estate-sub { font-size: 10px; color: rgba(255,255,255,.45); font-weight: 500; margin-top: 4px; }
+
+  /* ── CAMPAIGNS ── */
+  .campaign-card {
+    background: var(--white);
+    border: 1px solid var(--navy-10);
+    border-radius: 10px;
+    padding: 1.125rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 10px;
+    border-left-width: 4px;
+  }
+  .campaign-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .campaign-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .campaign-desc { font-size: 12px; color: #666; font-weight: 500; line-height: 1.6; }
+  .tag-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .badge-salmon { background: var(--salmon); color: #fff; }
+  .badge-navy { background: var(--navy); color: #fff; }
+
+  /* ── INFO BANNER ── */
+  .info-banner {
+    border-radius: 8px;
+    padding: .875rem 1rem;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+  .info-banner.salmon { background: var(--salmon-light); border-left: 3px solid var(--salmon); color: #555; }
+  .info-banner.navy { background: var(--navy); color: rgba(255,255,255,.8); }
+  .info-banner.navy strong { color: var(--salmon); }
+
+  /* ── CRECIENDO ── */
+  .creciendo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 1rem; }
+  .cr-item {
+    background: var(--navy-light);
+    border-radius: 8px;
+    padding: .875rem .5rem;
+    text-align: center;
+  }
+  .cr-val { font-size: 22px; font-weight: 700; color: var(--navy); }
+  .cr-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); opacity: .5; margin-top: 4px; }
+  .cr-winner {
+    background: var(--salmon);
+    border-radius: 8px;
+    padding: .875rem .5rem;
+    text-align: center;
+  }
+  .cr-winner .cr-val { color: #fff; }
+  .cr-winner .cr-label { color: rgba(255,255,255,.8); opacity: 1; }
+
+  /* ── CHART WRAPPER ── */
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* ── BRAND FOOTER ── */
+  .brand-footer {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .brand-footer-logo { font-size: 20px; font-weight: 700; color: #fff; }
+  .brand-footer-logo .dot { color: var(--salmon); }
+  .brand-footer-claim { font-size: 10px; color: var(--salmon); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .brand-footer-sub { font-size: 9px; color: rgba(255,255,255,.35); letter-spacing: .2em; font-weight: 600; text-transform: uppercase; margin-top: 2px; }
+
+  /* ── CHART LEGEND ── */
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: .875rem; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; font-weight: 600; }
+  .legend-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .sector-wrap { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+  .sector-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+  /* ── POSICIONAMIENTO ── */
+  .posicion-block {
+    background: var(--salmon-light);
+    border-left: 4px solid var(--salmon);
+    border-radius: 0 10px 10px 0;
+    padding: 1.125rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .posicion-block p { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.7; font-style: italic; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .site-header { padding: 1rem; }
+    .header-title-wrap { display: none; }
+    .main { padding: 1.25rem 1rem 3rem; }
+    .year-strips { grid-template-columns: 1fr; }
+    .yr-grid { grid-template-columns: repeat(3, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .estate-grid { grid-template-columns: repeat(3, 1fr); }
+    .creciendo-grid { grid-template-columns: repeat(3, 1fr); }
+    .sector-wrap { grid-template-columns: 1fr; }
+    .tone-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-wrap">
+    <div>
+      <div class="logo">hun<span class="dot">·</span>em</div>
+      <div class="logo-sub">HUNOSA EMPRESAS</div>
+    </div>
+    <div class="header-title-wrap">
+      <div class="header-overtitle">Memoria de Actividad</div>
+      <div class="header-title">2024 – 2025</div>
+    </div>
+  </div>
+  <div class="header-claim">Impulsemos el futuro</div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-wrap" aria-label="Navegación por secciones">
+  <div class="nav">
+    <button class="tab-btn active" onclick="showTab('resumen',this)" aria-current="page">
+      <i class="ti ti-layout-dashboard" aria-hidden="true"></i>Resumen
+    </button>
+    <button class="tab-btn" onclick="showTab('identidad',this)">
+      <i class="ti ti-flag" aria-hidden="true"></i>Identidad
+    </button>
+    <button class="tab-btn" onclick="showTab('resultados',this)">
+      <i class="ti ti-chart-bar" aria-hidden="true"></i>Resultados
+    </button>
+    <button class="tab-btn" onclick="showTab('proyectos',this)">
+      <i class="ti ti-briefcase" aria-hidden="true"></i>Proyectos
+    </button>
+    <button class="tab-btn" onclick="showTab('activos',this)">
+      <i class="ti ti-building" aria-hidden="true"></i>Activos
+    </button>
+    <button class="tab-btn" onclick="showTab('foros',this)">
+      <i class="ti ti-users" aria-hidden="true"></i>Foros
+    </button>
+    <button class="tab-btn" onclick="showTab('comunicacion',this)">
+      <i class="ti ti-speakerphone" aria-hidden="true"></i>Comunicación
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ══════════ RESUMEN ══════════ -->
+  <section id="tab-resumen" class="sec active" aria-label="Resumen ejecutivo">
+    <p class="intro-text">
+      Durante el periodo 2024–2025, <strong>HUNOSA EMPRESAS</strong> ha reforzado su papel como instrumento de promoción empresarial del Grupo HUNOSA, combinando gestión económica sólida con el acompañamiento de nuevos proyectos empresariales en las comarcas mineras del área central de Asturias.
+    </p>
+
+    <div class="section-label">Cifras clave — bienio comparado</div>
+    <div class="year-strips">
+      <div class="strip-2024">
+        <div class="yr-label-s">2024</div>
+        <div class="yr-grid">
+          <div class="yr-item"><div class="yr-item-label">Proyectos</div><div class="yr-item-val">2</div></div>
+          <div class="yr-item"><div class="yr-item-label">Financiación</div><div class="yr-item-val">400<span class="yr-item-unit">K€</span></div></div>
+          <div class="yr-item"><div class="yr-item-label">Empleo</div><div class="yr-item-val">22</div></div>
+        </div>
+      </div>
+      <div class="strip-2025">
+        <div class="yr-label-n">2025</div>
+        <div class="yr-grid">
+          <div class="yr-item"><div class="yr-item-label">Proyectos</div><div class="yr-item-val">4</div></div>
+          <div class="yr-item"><div class="yr-item-label">Financiación</div><div class="yr-item-val">1.670<span class="yr-item-unit">K€</span></div></div>
+          <div class="yr-item"><div class="yr-item-label">Empleo</div><div class="yr-item-val">98</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Trayectoria histórica 2002 – 2025</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Proyectos aprobados</div><div class="kpi-val">65</div></div>
+      <div class="kpi"><div class="kpi-label">Financiación directa</div><div class="kpi-val">59<span class="kpi-unit">M€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Financiación inducida</div><div class="kpi-val">532<span class="kpi-unit">M€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Empleo actual cartera</div><div class="kpi-val">2.533</div></div>
+    </div>
+
+    <div class="info-banner navy" style="display:flex;align-items:center;gap:14px">
+      <i class="ti ti-map-pin" style="font-size:20px;color:var(--salmon);flex-shrink:0" aria-hidden="true"></i>
+      <p style="font-size:11px;line-height:1.7;font-weight:500">
+        Ámbito de actuación: Aller · Bimenes · Langreo · Laviana · Lena · Mieres · Morcín · Oviedo · Riosa · San Martín del Rey Aurelio · Siero
+      </p>
+    </div>
+
+    <div class="brand-footer">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ IDENTIDAD ══════════ -->
+  <section id="tab-identidad" class="sec" aria-label="Identidad, propósito y gobernanza">
+
+    <div class="why-block primary">
+      <div class="why-icon salmon"><i class="ti ti-question-mark" aria-hidden="true"></i></div>
+      <div>
+        <div class="why-label on-dark">El Porqué</div>
+        <div class="why-text on-dark">Porque nos sentimos comprometidos con el futuro de Asturias y queremos contribuir a impulsar el crecimiento económico y social desde la reactivación de la zona central de nuestra región.</div>
+      </div>
+    </div>
+
+    <div class="why-block secondary">
+      <div class="why-icon salmon-light"><i class="ti ti-tools" aria-hidden="true"></i></div>
+      <div>
+        <div class="why-label on-light">El Cómo</div>
+        <div class="why-text on-light">Con la dedicación, compromiso y experiencia de un gran equipo que no solo financia un proyecto, sino que asesora, respalda y acompaña al empresario durante todo el proceso. Con el respaldo del Grupo HUNOSA y su extensa red de contactos.</div>
+      </div>
+    </div>
+
+    <div class="why-block secondary">
+      <div class="why-icon navy-light"><i class="ti ti-package" aria-hidden="true"></i></div>
+      <div>
+        <div class="why-label on-light">El Qué</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+          <span class="pill pill-24">Préstamos participativos</span>
+          <span class="pill pill-24">Aportaciones en capital</span>
+          <span class="pill pill-24">Suelo industrial</span>
+          <span class="pill pill-24">Asesoramiento especializado</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Posicionamiento</div>
+    <div class="posicion-block">
+      <p>"Hunosa Empresas es la entidad asturiana que ofrece capital alternativo, suelo industrial, apoyo y asesoramiento en la gestión empresarial avalado por un equipo experimentado y una gran vocación por impulsar el crecimiento de la zona central asturiana."</p>
+    </div>
+
+    <div class="section-label">Tono de marca</div>
+    <div class="tone-grid">
+      <div class="tone-card"><div class="tone-title">Dedicación</div><div class="tone-desc">El proyecto del cliente es el nuestro. Prioridad absoluta.</div></div>
+      <div class="tone-card"><div class="tone-title">Seriedad</div><div class="tone-desc">Responsables, transparentes y formales sin perder cercanía.</div></div>
+      <div class="tone-card"><div class="tone-title">Confianza</div><div class="tone-desc">Contacto directo y trato cercano con el cliente.</div></div>
+      <div class="tone-card"><div class="tone-title">Profesionalidad</div><div class="tone-desc">Experiencia que transmite seguridad en cada paso.</div></div>
+      <div class="tone-card"><div class="tone-title">Compromiso</div><div class="tone-desc">Totalmente implicados con Asturias y su futuro.</div></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Emoción de marca</div>
+    <div class="tenacity-block">
+      <div class="tenacity-t">T</div>
+      <div>
+        <div class="tenacity-title">Tenacidad</div>
+        <div class="tenacity-def">Fuerza que impulsa a continuar con empeño y sin desistir en algo que se quiere hacer o conseguir. Empresa ambiciosa, diligente, funcional y confiable, comprometida con el territorio.</div>
+      </div>
+    </div>
+
+    <div class="brand-footer" style="margin-top:1.75rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ RESULTADOS ══════════ -->
+  <section id="tab-resultados" class="sec" aria-label="Resultados económicos">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div class="yr-label-s" style="background:var(--salmon-light);padding:.5rem .875rem;border-radius:8px;margin:0;text-align:center">Ejercicio 2024</div>
+      <div class="yr-label-n" style="background:var(--navy-light);padding:.5rem .875rem;border-radius:8px;margin:0;text-align:center">Ejercicio 2025</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem">
+      <div class="kpi"><div class="kpi-label">INCN 2024</div><div class="kpi-val">299<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">INCN 2025</div><div class="kpi-val">269<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Resultado neto 2024</div><div class="kpi-val">92<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Resultado neto 2025</div><div class="kpi-val">44<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Patrimonio neto 2024</div><div class="kpi-val">20.175<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Patrimonio neto 2025</div><div class="kpi-val">20.219<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Ing. arrendamiento 2024</div><div class="kpi-val">181<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">Ing. arrendamiento 2025</div><div class="kpi-val">184<span class="kpi-unit">K€</span></div></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad de inversión comparada</div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-sq" style="background:var(--salmon)"></div>2024</div>
+      <div class="legend-item"><div class="legend-sq" style="background:var(--navy)"></div>2025</div>
+    </div>
+    <div class="chart-wrap" style="height:260px;margin-bottom:1.5rem">
+      <canvas id="chart-inv" role="img" aria-label="Gráfico comparativo de financiación, inversión y empleo entre 2024 y 2025">2024: 400K€ financiación, 3.128K€ inversión, 22 empleos. 2025: 1.670K€ financiación, 6.617K€ inversión, 98 empleos.</canvas>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Distribución sectorial histórica</div>
+    <div class="sector-wrap">
+      <div class="chart-wrap" style="height:160px">
+        <canvas id="chart-sec" role="img" aria-label="Distribución por sectores desde 2002">Vidrio 21.8%, Metalmecánico 20.8%, Socioasistencial 11.9%, Construcción 7.9%, Turismo 7.4%, Iluminación 5.9%, Farmacéutico 5.9%, Agro 4%, Otros 14.4%.</canvas>
+      </div>
+      <div class="sector-legend">
+        <div class="legend-item"><div class="legend-sq" style="background:#D47667"></div>Vidrio 21.8%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#282E5C"></div>Metalmecánico 20.8%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#8B4355"></div>Socioasistencial 11.9%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#4A5590"></div>Construcción 7.9%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#E8A090"></div>Turismo 7.4%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#6B7BB8"></div>Iluminación 5.9%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#C47060"></div>Farmacéutico 5.9%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#9DAACE"></div>Agro 4%</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#ccc"></div>Otros 14.4%</div>
+      </div>
+    </div>
+
+    <div class="brand-footer" style="margin-top:2rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROYECTOS ══════════ -->
+  <section id="tab-proyectos" class="sec" aria-label="Apoyo a proyectos empresariales">
+    <p class="intro-text">En el bienio 2024–2025 se aprobaron 6 proyectos por un total de 1.870.000 € en préstamos participativos, con una inversión prevista de 9.745.362 € y 120 empleos comprometidos.</p>
+
+    <div class="projects-grid">
+
+      <article class="pcard" style="border-left-color:var(--salmon)">
+        <div class="pcard-pills"><span class="pill pill-24">2024</span><span class="pill pill-cat">Tecnología dental</span></div>
+        <div class="pcard-name">Dental Astur</div>
+        <div class="pcard-sub">Polígono Las Peñas, Granda — Siero<br>Aprobado: 17 de julio de 2024</div>
+        <div class="stat-row">Préstamo participativo <strong>200.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>917.350 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>10</strong></div>
+      </article>
+
+      <article class="pcard" style="border-left-color:var(--salmon)">
+        <div class="pcard-pills"><span class="pill pill-24">2024</span><span class="pill pill-cat">Socioasistencial</span></div>
+        <div class="pcard-name">Residencial Gerontovega</div>
+        <div class="pcard-sub">La Felguera — Langreo<br>Aprobado: 10 de diciembre de 2024</div>
+        <div class="stat-row">Préstamo participativo <strong>200.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>2.211.210 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>+12</strong></div>
+      </article>
+
+      <article class="pcard" style="border-left-color:var(--navy)">
+        <div class="pcard-pills"><span class="pill pill-25">2025</span><span class="pill pill-cat">Climatización eficiente</span></div>
+        <div class="pcard-name">Sunthalpy</div>
+        <div class="pcard-sub">Viella — Siero<br>Aprobado: 18 de julio de 2025</div>
+        <div class="stat-row">Préstamo participativo <strong>300.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>900.000 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>24</strong></div>
+      </article>
+
+      <article class="pcard" style="border-left-color:var(--navy)">
+        <div class="pcard-pills"><span class="pill pill-25">2025</span><span class="pill pill-cat">Deporte y bienestar</span></div>
+        <div class="pcard-name">Sputnik Climbing</div>
+        <div class="pcard-sub">Lugones — Siero<br>Aprobado: 10 de noviembre de 2025</div>
+        <div class="stat-row">Préstamo participativo <strong>975.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>3.980.000 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>20</strong></div>
+      </article>
+
+      <article class="pcard" style="border-left-color:var(--navy)">
+        <div class="pcard-pills"><span class="pill pill-25">2025</span><span class="pill pill-cat">TravelTech / I+D+i</span></div>
+        <div class="pcard-name">Byte Travel</div>
+        <div class="pcard-sub">El Entrego — San Martín del Rey Aurelio<br>Aprobado: 10 de noviembre de 2025</div>
+        <div class="stat-row">Préstamo participativo <strong>245.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>1.000.000 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>18</strong></div>
+      </article>
+
+      <article class="pcard" style="border-left-color:var(--navy)">
+        <div class="pcard-pills"><span class="pill pill-25">2025</span><span class="pill pill-cat">Producción VFX</span></div>
+        <div class="pcard-name">Jimsonweed</div>
+        <div class="pcard-sub">Parque Empresarial de Argame — Morcín<br>Aprobado: 10 de noviembre de 2025</div>
+        <div class="stat-row">Préstamo participativo <strong>150.000 €</strong></div>
+        <div class="stat-row">Inversión prevista <strong>736.802 €</strong></div>
+        <div class="stat-row">Empleos comprometidos <strong>36</strong></div>
+      </article>
+
+    </div>
+
+    <div class="brand-footer" style="margin-top:2rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ ACTIVOS ══════════ -->
+  <section id="tab-activos" class="sec" aria-label="Gestión de activos inmobiliarios">
+    <p class="intro-text">La cartera inmobiliaria constituye un activo complementario por su capacidad de generar rentas y aportar valor patrimonial. Su gestión se orienta al mantenimiento, adecuación y puesta en valor de los inmuebles.</p>
+
+    <div class="section-label">Cartera de activos</div>
+    <div class="estate-grid">
+      <div class="estate-card">
+        <div class="estate-val">12</div>
+        <div class="estate-label">Viviendas</div>
+        <div class="estate-sub">+ 1 solar edificable<br>~1.200 m²</div>
+      </div>
+      <div class="estate-card">
+        <div class="estate-val">7</div>
+        <div class="estate-label">Locales</div>
+        <div class="estate-sub">+ 2 oficinas<br>~2.100 m²</div>
+      </div>
+      <div class="estate-card">
+        <div class="estate-val">1</div>
+        <div class="estate-label">Parcela industrial</div>
+        <div class="estate-sub">Suelo industrial<br>~34.600 m²</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Ingresos por arrendamiento</div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:1rem">
+      <div class="kpi"><div class="kpi-label">2024</div><div class="kpi-val">181<span class="kpi-unit">K€</span></div></div>
+      <div class="kpi"><div class="kpi-label">2025</div><div class="kpi-val">184<span class="kpi-unit">K€</span></div></div>
+    </div>
+    <div class="kpi" style="margin-bottom:1.25rem">
+      <div class="kpi-label">Valor neto contable — cierre 2025</div>
+      <div class="kpi-val">4.838.556<span class="kpi-unit">€</span></div>
+    </div>
+
+    <div class="info-banner salmon">
+      <i class="ti ti-info-circle" style="font-size:15px;vertical-align:-2px;margin-right:6px;color:var(--salmon)" aria-hidden="true"></i>
+      Parte de los activos incorporados procede de acuerdos extrajudiciales en el marco de procesos de recuperación de crédito vinculados a proyectos financiados por la sociedad.
+    </div>
+
+    <div class="brand-footer" style="margin-top:2rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOROS ══════════ -->
+  <section id="tab-foros" class="sec" aria-label="Promoción empresarial y comunidad">
+    <p class="intro-text">El Foro de Promoción Empresarial es un espacio de encuentro, diálogo y generación de iniciativas orientadas a fortalecer la colaboración y promover la reactivación económica de las cuencas mineras.</p>
+
+    <div class="section-label">Foros celebrados 2024–2025</div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot" style="background:var(--salmon)"></div><div class="tl-line"></div></div>
+      <div style="padding-bottom:1rem">
+        <div class="tl-date" style="color:var(--salmon)">24 sep 2024 · VI Foro de Promoción Empresarial</div>
+        <div class="tl-title">Conectando ideas para progresar</div>
+        <div class="tl-desc">Liderazgo y colaboración para el futuro de las Cuencas Mineras. Reunió a empresarios, agentes sociales e instituciones. Se identificaron cuatro prioridades compartidas: colaboración público-privada estructurada, agilización de procesos, innovación y diversificación sectorial, y puesta en valor del capital humano.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot" style="background:var(--salmon)"></div><div class="tl-line"></div></div>
+      <div style="padding-bottom:1rem">
+        <div class="tl-date" style="color:var(--salmon)">12 dic 2024 · VII Foro de Promoción Empresarial</div>
+        <div class="tl-title">De lo tradicional a lo innovador</div>
+        <div class="tl-desc">Celebrado en el Pozo Sotón con la Red Clúster de Asturias (+900 empresas). Se presentó la cartera de suelo industrial. Se identificaron sinergias en agroindustria, biomasa, economía circular, industria, digitalización y turismo rural.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot" style="background:var(--salmon)"></div><div class="tl-line"></div></div>
+      <div style="padding-bottom:1rem">
+        <div class="tl-date" style="color:var(--salmon)">27 mar 2025 · VIII Foro de Promoción Empresarial</div>
+        <div class="tl-title">Liderazgo femenino en las Cuencas Mineras</div>
+        <div class="tl-desc">Talento, igualdad y territorio para construir el futuro. Tres mesas de diálogo abordando economía local y desarrollo rural, sectores estratégicos (energía, biomasa, industria), y el papel de las instituciones y entidades de desarrollo rural.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot" style="background:var(--navy)"></div></div>
+      <div>
+        <div class="tl-date" style="color:var(--navy)">18 dic 2025 · IX Foro de Promoción Empresarial</div>
+        <div class="tl-title">Creatividad, Territorio y Futuro</div>
+        <div class="tl-desc">Empresas y personas que transforman. Reflexión sobre emprendimiento creativo, transformación de oficios artesanales y el valor del territorio como base de identidad, diferenciación y crecimiento. Dinámicas participativas para fortalecer vínculos entre empresas consolidadas y proyectos en desarrollo.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Creciendo en las Cuencas — Programa 2025</div>
+    <p style="font-size:12px;color:#666;line-height:1.7;margin-bottom:1rem;font-weight:500">Iniciativa conjunta con Fundación Botín, Fundación Caja Rural de Asturias y SODECO para impulsar proyectos emprendedores con impacto social en el territorio.</p>
+
+    <div class="creciendo-grid">
+      <div class="cr-item"><div class="cr-val">+20</div><div class="cr-label">Presentados</div></div>
+      <div class="cr-item"><div class="cr-val">13</div><div class="cr-label">Seleccionados</div></div>
+      <div class="cr-item"><div class="cr-val">8</div><div class="cr-label">En mentoría</div></div>
+      <div class="cr-item"><div class="cr-val">4</div><div class="cr-label">Finalistas</div></div>
+      <div class="cr-winner"><div class="cr-val">1</div><div class="cr-label">Ganador</div></div>
+    </div>
+
+    <div class="info-banner navy">
+      <strong>Proyecto ganador:</strong> AMICOS — Catering Social en las Cuencas
+    </div>
+
+    <div class="brand-footer" style="margin-top:2rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+  <!-- ══════════ COMUNICACIÓN ══════════ -->
+  <section id="tab-comunicacion" class="sec" aria-label="Estrategia de comunicación">
+    <p class="intro-text">La estrategia de comunicación 2024–2025 se orientó a reforzar el papel de HUNOSA EMPRESAS como entidad de apoyo al sistema empresarial, dando visibilidad a su actividad y a las oportunidades del territorio.</p>
+
+    <div class="section-label">Presencia digital y en medios</div>
+    <div class="kpi-grid" style="margin-bottom:1.5rem">
+      <div class="kpi"><div class="kpi-label">Seguidores LinkedIn</div><div class="kpi-val">1.690</div></div>
+      <div class="kpi"><div class="kpi-label">Impresiones acumuladas</div><div class="kpi-val">67.934</div></div>
+      <div class="kpi"><div class="kpi-label">Alcance publicaciones</div><div class="kpi-val">59.523</div></div>
+      <div class="kpi"><div class="kpi-label">Publicaciones web/blog</div><div class="kpi-val">15</div></div>
+      <div class="kpi"><div class="kpi-label">Vídeos producidos</div><div class="kpi-val">8</div></div>
+      <div class="kpi"><div class="kpi-label">Presencia en medios</div><div class="kpi-val">15</div></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Campañas y posicionamiento</div>
+
+    <div class="campaign-card" style="border-left-color:var(--salmon)">
+      <div class="campaign-icon" style="background:var(--salmon-light);color:var(--salmon)"><i class="ti ti-heart" aria-hidden="true"></i></div>
+      <div>
+        <div class="campaign-name">#ApostamosPorTi</div>
+        <div class="campaign-desc">Visibilidad de empresas que están transformando el territorio mediante proyectos con impacto y arraigo local. Piezas dedicadas a Gerontovega y Aramo Nalón.</div>
+      </div>
+      <span class="tag-badge badge-salmon">Campaña</span>
+    </div>
+
+    <div class="campaign-card" style="border-left-color:var(--navy)">
+      <div class="campaign-icon" style="background:var(--navy-light);color:var(--navy)"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+      <div>
+        <div class="campaign-name">El paraíso de tu inversión</div>
+        <div class="campaign-desc">Proyección de las cuencas mineras como territorio competitivo para la inversión. Acciones presenciales en Barcelona, Valencia, Madrid y China.</div>
+      </div>
+      <span class="tag-badge badge-navy">Campaña</span>
+    </div>
+
+    <div class="campaign-card" style="border-left-color:var(--salmon)">
+      <div class="campaign-icon" style="background:var(--salmon-light);color:var(--salmon)"><i class="ti ti-coffee" aria-hidden="true"></i></div>
+      <div>
+        <div class="campaign-name">La fuerza de las Cuencas</div>
+        <div class="campaign-desc">Ciclo de desayunos con La Nueva España y SODECO. Análisis del presente económico y las oportunidades de futuro de las cuencas mineras del área central de Asturias.</div>
+      </div>
+      <span class="tag-badge badge-salmon">Ciclo</span>
+    </div>
+
+    <div class="campaign-card" style="border-left-color:var(--navy)">
+      <div class="campaign-icon" style="background:var(--navy-light);color:var(--navy)"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+      <div>
+        <div class="campaign-name">Eventos de posicionamiento</div>
+        <div class="campaign-desc">Investor Day · SpainCap · South Summit · Expobiomasa. Ampliaron la visibilidad de HUNOSA EMPRESAS y reforzaron la red de contactos en entornos empresariales especializados.</div>
+      </div>
+      <span class="tag-badge badge-navy">Presencial</span>
+    </div>
+
+    <div class="brand-footer" style="margin-top:2rem">
+      <div>
+        <div class="brand-footer-logo">hun<span class="dot">·</span>em</div>
+        <div class="brand-footer-sub">HUNOSA EMPRESAS</div>
+      </div>
+      <div class="brand-footer-claim">Impulsemos el futuro</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CHART.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  var chartsBuilt = false;
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.sec').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+      b.removeAttribute('aria-current');
+    });
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-current', 'page');
+    if (id === 'resultados' && !chartsBuilt) {
+      buildCharts();
+      chartsBuilt = true;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function buildCharts() {
+    var SALMON = '#D47667';
+    var NAVY   = '#282E5C';
+    var GRID   = 'rgba(40,46,92,0.07)';
+    var TICK   = '#888';
+
+    /* Bar chart — investment comparison */
+    new Chart(document.getElementById('chart-inv'), {
+      type: 'bar',
+      data: {
+        labels: ['Financiación autorizada (K€)', 'Inversión prevista (K€)', 'Empleo comprometido'],
+        datasets: [
+          { label: '2024', data: [400, 3128, 22],  backgroundColor: SALMON, borderRadius: 5 },
+          { label: '2025', data: [1670, 6617, 98], backgroundColor: NAVY,   borderRadius: 5 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            callbacks: {
+              label: function(c) {
+                return ' ' + c.dataset.label + ': ' + c.parsed.y.toLocaleString('es-ES');
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: TICK, font: { family: 'Montserrat', size: 11, weight: '600' }, autoSkip: false }
+          },
+          y: {
+            grid: { color: GRID },
+            ticks: { color: TICK, font: { family: 'Montserrat', size: 11 } }
+          }
+        }
+      }
+    });
+
+    /* Doughnut — sector breakdown */
+    new Chart(document.getElementById('chart-sec'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Vidrio','Metalmecánico','Socioasistencial','Construcción','Turismo','Iluminación','Farmacéutico','Agro','Otros'],
+        datasets: [{
+          data: [21.8, 20.8, 11.9, 7.9, 7.4, 5.9, 5.9, 4, 14.4],
+          backgroundColor: ['#D47667','#282E5C','#8B4355','#4A5590','#E8A090','#6B7BB8','#C47060','#9DAACE','#ccc'],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return ' ' + c.label + ': ' + c.parsed + '%'; }
+            }
+          }
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
